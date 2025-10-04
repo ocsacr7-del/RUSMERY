@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #00d5ff;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 20px;
+    max-width: 500px;
+    margin: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Tenor GIF con marco tipo foto */
+.container .tenor-gif-embed {
+    display: flex;
+    max-width: 200px;
+    border: 6px solid #ff9ecb;
+    border-radius: 16px;
+    padding: 6px;
+    background: #fff0f6;
+    box-shadow: 0.5rem 1rem 3rem rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+.container .tenor-gif-embed::after {
+    content: "❤";
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    font-size: 28px;
+    color: #ff6b9d;
+    transform: rotate(20deg);
+    opacity: 0.8;
+}
+
+/* Ocultar zona de compartir (Facebook, Copy link) de Tenor */
+.container .tenor-gif-embed a,
+.container .tenor-gif-embed [class*="share"],
+.container .tenor-gif-embed [class*="Share"],
+.container .tenor-gif-embed [class*="social"],
+.container .tenor-gif-embed [class*="Social"],
+.container .tenor-gif-embed [class*="attribution"],
+.container .tenor-gif-embed [class*="Attribution"],
+.container .tenor-gif-embed [title*="Share"],
+.container .tenor-gif-embed [title*="Compartir"],
+.container .tenor-gif-embed .actions,
+.container .tenor-gif-embed .share,
+.container .tenor-gif-embed .tenor-share {
+    display: none !important;
+}
+
+.container .btn {
+    display: flex;
+    gap: 25px;
+}
+
+.btn a {
+    text-decoration: none;
+    color: #00000053;
+    background: #ffffff;
+    padding: 10px 25px;
+    border-radius: 8px;
+    box-shadow: 0.5rem 1rem 3rem rgba(0, 0, 0, 0.3);
+}
+
+/* Marcos de fotos y galería */
+.container h2 {
+    font-size: 1.2rem;
+    color: #b00058;
+    margin-top: 10px;
+}
+
+.photo-frame {
+    border: 6px solid #ff9ecb;
+    border-radius: 16px;
+    padding: 6px;
+    background: #fff0f6;
+    box-shadow: 0.5rem 1rem 3rem rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+.photo-frame::after {
+    content: "❤";
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    font-size: 28px;
+    color: #ff6b9d;
+    transform: rotate(20deg);
+    opacity: 0.8;
+}
+.photo-frame img, .photo-frame iframe, .photo-frame picture, .photo-frame video, .photo-frame .tenor-gif-embed {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+/* Corazones flotantes de fondo */
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -10vh;
+    left: 0;
+    font-size: 22px;
+    color: #ff6b9d;
+    opacity: 0.6;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.9); opacity: 0; }
+    10% { opacity: 0.6; }
+    100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+
+/* Variaciones de posiciones y tiempos */
+.floating-hearts span:nth-child(1) { left: 5%;  animation-duration: 10s; animation-delay: 0s; }
+.floating-hearts span:nth-child(2) { left: 15%; animation-duration: 12s; animation-delay: 2s; }
+.floating-hearts span:nth-child(3) { left: 25%; animation-duration: 9s;  animation-delay: 1s; }
+.floating-hearts span:nth-child(4) { left: 35%; animation-duration: 13s; animation-delay: 3s; }
+.floating-hearts span:nth-child(5) { left: 45%; animation-duration: 11s; animation-delay: 0.5s; }
+.floating-hearts span:nth-child(6) { left: 55%; animation-duration: 14s; animation-delay: 1.5s; }
+.floating-hearts span:nth-child(7) { left: 65%; animation-duration: 10s; animation-delay: 2.5s; }
+.floating-hearts span:nth-child(8) { left: 75%; animation-duration: 12s; animation-delay: 0.8s; }
+.floating-hearts span:nth-child(9)  { left: 85%; animation-duration: 9.5s; animation-delay: 1.2s; }
+.floating-hearts span:nth-child(10) { left: 12%; animation-duration: 11.5s; animation-delay: 2.2s; }
+.floating-hearts span:nth-child(11) { left: 52%; animation-duration: 13.5s; animation-delay: 3.2s; }
+.floating-hearts span:nth-child(12) { left: 82%; animation-duration: 10.5s; animation-delay: 1.8s; }
